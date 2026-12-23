@@ -1883,7 +1883,12 @@ dialog.lb,:root[data-mode="nuit"] dialog.lb{background:radial-gradient(ellipse 6
 <!-- Statistiques de visite (GoatCounter + Umami) : ne compte que les visites sur le site en ligne -->
 <script>
 (function(){
-  if(!/\.github\.io$/.test(location.hostname))return;
+  if(!/(^|\.)maximecolotte\.fr$|\.github\.io$/.test(location.hostname))return;
+  // maximecolotte.fr : même ligne que l'ancienne adresse dans GoatCounter (« / » devient « /colottemaxime »)
+  if(!/\.github\.io$/.test(location.hostname)){
+    window.goatcounter=window.goatcounter||{};
+    window.goatcounter.path=function(p){return p.charAt(0)==='/'?('/colottemaxime'+p).replace(/\/(?=$|\?)/,''):p};
+  }
   var s=document.createElement('script');
   s.async=true;
   s.src='https://gc.zgo.at/count.js';
